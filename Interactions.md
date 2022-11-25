@@ -5,7 +5,10 @@
 ### Create a new command
 
 All slash commands are handled with the abstract class `DiscordCommand`. To create a new command, you have to extend
-this class and set a unique name as well as a description.
+this class and set a unique name as well as a description. The main method for a command is the execute method.
+This method is called as soon as the user uses the command.
+
+Important: Discord gives every application 3 seconds to acknowledge the request. If this does not happen, the user will see an error message.
 
 ````kotlin
 @Interaction
@@ -119,9 +122,52 @@ One important note here is that the execute method of all classes in the hierarc
 For the command `/animal forst fox`, the following execute methods are called in this order:<br/>
 **AnimalsCommand.execute() -> ForestSubCommandGroup.execute() -> FoxCommand.execute()**
 
-### Auto-Complete for Parameters
+### Auto-Complete for Options
+Discord commands also support auto-complete for their options. These auto-complete request are also handled by Aluna if you set the command property `observeAutoComplete = true`.
+In that case Aluna will automatically call the method `onAutoCompleteEvent()` which you can and should override in that case. Same as for the command itself, your bot has to acknowledge the request in under 3 seconds.
+All options which have auto-complete enabled, have to be handled by this method.
+
+Example implementation:
+````kotlin
+@Interaction
+class SetPreferredAnimalCommand : DiscordCommand("set-preferred-animal", "Define your preferred Animal", observeAutoComplete = true) {
+
+    private val animalOption = StringOption("animal", "Preferred animal", isRequired = true, isAutoComplete = true)
+
+    override fun initCommandOptions() {
+        this.addOption(animalOption)
+    }
+
+    override fun execute(event: SlashCommandInteractionEvent) {
+        event.reply(event.getTypedOption(animalOption, "")!!).complete()
+    }
+
+    override fun onAutoCompleteEvent(option: String, event: CommandAutoCompleteInteractionEvent) {
+        val options = hashMapOf<String, String>()
+
+        options["fox"] = "Fox"
+        options["bunny"] = "Bunny"
+        options["deer"] = "Deer"
+
+        event.replyStringChoices(options).queue()
+    }
+}
+````
 
 ### Spring Scope handling
+Aluna comes with its own scope (`@InteractionScoped`) for all interactions. If you use the annotation `@Interaction`, this will automatically be used.
+
+This scope will ensure that a user always gets the same bean for a command if there are for examples buttons which can be clicked.
+The same is the case if a command has auto-complete for some options. In that case a bean of the command will be created on the first auto-complete request, and it will be reused if the user than uses the command itself.
+
+By default, Aluna will keep a bean for 14 minutes. This is to ensure that on destruction of the bean, the method `onDestroy()` is still able to use the same interaction hook (the stays active for 15 min).
+This timeout gets reset if the bean is reused because of component interaction (like buttons, select-menu or modals) as well as if the bean cot created from a auto-complete request.
+
+If you want to change the default behavior, you can set these properties in the constructor:
+* beanTimoutDelay
+* beanUseAutoCompleteBean
+* beanRemoveObserverOnDestroy
+* beanCallOnDestroy
 
 ### Components handling
 
