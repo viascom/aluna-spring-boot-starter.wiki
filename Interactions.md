@@ -1,3 +1,5 @@
+![](https://discord.com/assets/d912a955d79aada8839222b2a12e4633.png)
+
 ## Commands
 
 ### Create a new command
@@ -29,8 +31,6 @@ registered commands.
 Any difference will be updated as needed. This includes deletion of no longer in the code present commands.
 
 ### Options
-
-
 
 Discord commands can have options. These options have to be defined in the method `initCommandOptions()`.
 In this method you can define them like this: `this.addOption(myOption)`.
@@ -66,6 +66,58 @@ All currently available options are listed in the table below:
 By using these types, you can access the users input with `event.getTypedOption()` in a type-safe manner.
 
 ### Sub-Commands & Sub-Command-Groups
+To structure your commands, Discord allows you to create sub-commands and sub-command groups. 
+How they can be combined can be found in the official Discord Documentation: [Subcommands and Subcommand Groups](https://discord.com/developers/docs/interactions/application-commands#subcommands-and-subcommand-groups)
+
+Here is an example for a command with a sub-command and a sub-command group:
+
+![](images/sub_commands.png)
+````kotlin
+@Interaction
+class AnimalsCommand(
+    @SubCommandElement
+    private val forestSubCommandGroup: ForestSubCommandGroup,
+    @SubCommandElement
+    private val bunnyCommand: BunnyCommand
+) : DiscordCommand("animal", "Show images of animals", handleSubCommands = true) {
+
+    override fun execute(event: SlashCommandInteractionEvent) {
+
+    }
+
+}
+
+@Interaction
+class BunnyCommand(
+    private val objectMapper: ObjectMapper
+) : DiscordSubCommand("bunny", "Show image of a bunny") {
+    
+    override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
+
+    }
+}
+
+@Interaction
+class ForestSubCommandGroup(
+    @SubCommandElement
+    private val foxCommand: FoxCommand
+) : DiscordSubCommandGroup("forest", "Forest animals")
+
+@Interaction
+class FoxCommand(
+    private val objectMapper: ObjectMapper
+) : DiscordSubCommand("fox", "Show image of a fox") {
+    
+    override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
+
+    }
+}
+````
+As you can see sub-commands are always loaded over autowired dependencies and the `@SubCommandElement`. Also sub-commands and sub-command-groups have their own abstract classes they extend.
+
+One important note here is that the execute method of all classes in the hierarchy are called.<br/>
+For the command `/animal forst fox`, the following execute methods are called in this order:<br/>
+**AnimalsCommand.execute() -> ForestSubCommandGroup.execute() -> FoxCommand.execute()**
 
 ### Auto-Complete for Parameters
 
