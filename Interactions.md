@@ -30,6 +30,8 @@ Any difference will be updated as needed. This includes deletion of no longer in
 
 ### Options
 
+![](images/command_options.png)
+
 Discord commands can have options. These options have to be defined in the method `initCommandOptions()`.
 In this method you can define them like this: `this.addOption(myOption)`.
 For the option themselves we advise you to use the typed options of Aluna, found in the file `Options.kt`.
