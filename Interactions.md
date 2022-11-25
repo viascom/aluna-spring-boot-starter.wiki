@@ -8,7 +8,8 @@ All slash commands are handled with the abstract class `DiscordCommand`. To crea
 this class and set a unique name as well as a description. The main method for a command is the execute method.
 This method is called as soon as the user uses the command.
 
-Important: Discord gives every application 3 seconds to acknowledge the request. If this does not happen, the user will see an error message.
+Important: Discord gives every application 3 seconds to acknowledge the request. If this does not happen, the user will
+see an error message.
 
 ````kotlin
 @Interaction
@@ -41,6 +42,7 @@ For the option themselves we advise you to use the typed options of Aluna, found
 
 Here is an example for a simple string option:
 ![](images/command_options.png)
+
 ````kotlin
 private val animalOption = StringOption("animal", "Preferred animal", isRequired = true)
 
@@ -69,12 +71,15 @@ All currently available options are listed in the table below:
 By using these types, you can access the users input with `event.getTypedOption()` in a type-safe manner.
 
 ### Sub-Commands & Sub-Command-Groups
-To structure your commands, Discord allows you to create sub-commands and sub-command groups. 
-How they can be combined can be found in the official Discord Documentation: [Subcommands and Subcommand Groups](https://discord.com/developers/docs/interactions/application-commands#subcommands-and-subcommand-groups)
+
+To structure your commands, Discord allows you to create sub-commands and sub-command groups.
+How they can be combined can be found in the official Discord
+Documentation: [Subcommands and Subcommand Groups](https://discord.com/developers/docs/interactions/application-commands#subcommands-and-subcommand-groups)
 
 Here is an example for a command with a sub-command and a sub-command group:
 
 ![](images/sub_commands.png)
+
 ````kotlin
 @Interaction
 class AnimalsCommand(
@@ -94,7 +99,7 @@ class AnimalsCommand(
 class BunnyCommand(
     private val objectMapper: ObjectMapper
 ) : DiscordSubCommand("bunny", "Show image of a bunny") {
-    
+
     override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
 
     }
@@ -110,27 +115,34 @@ class ForestSubCommandGroup(
 class FoxCommand(
     private val objectMapper: ObjectMapper
 ) : DiscordSubCommand("fox", "Show image of a fox") {
-    
+
     override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
 
     }
 }
 ````
-As you can see sub-commands are always loaded over autowired dependencies and the `@SubCommandElement`. Also sub-commands and sub-command-groups have their own abstract classes they extend.
+
+As you can see sub-commands are always loaded over autowired dependencies and the `@SubCommandElement`. Also
+sub-commands and sub-command-groups have their own abstract classes they extend.
 
 One important note here is that the execute method of all classes in the hierarchy are called.<br/>
 For the command `/animal forst fox`, the following execute methods are called in this order:<br/>
 **AnimalsCommand.execute() -> ForestSubCommandGroup.execute() -> FoxCommand.execute()**
 
 ### Auto-Complete for Options
-Discord commands also support auto-complete for their options. These auto-complete request are also handled by Aluna if you set the command property `observeAutoComplete = true`.
-In that case Aluna will automatically call the method `onAutoCompleteEvent()` which you can and should override in that case. Same as for the command itself, your bot has to acknowledge the request in under 3 seconds.
+
+Discord commands also support auto-complete for their options. These auto-complete request are also handled by Aluna if
+you set the command property `observeAutoComplete = true`.
+In that case Aluna will automatically call the method `onAutoCompleteEvent()` which you can and should override in that
+case. Same as for the command itself, your bot has to acknowledge the request in under 3 seconds.
 All options which have auto-complete enabled, have to be handled by this method.
 
 Example implementation:
+
 ````kotlin
 @Interaction
-class SetPreferredAnimalCommand : DiscordCommand("set-preferred-animal", "Define your preferred Animal", observeAutoComplete = true) {
+class SetPreferredAnimalCommand :
+    DiscordCommand("set-preferred-animal", "Define your preferred Animal", observeAutoComplete = true) {
 
     private val animalOption = StringOption("animal", "Preferred animal", isRequired = true, isAutoComplete = true)
 
@@ -155,15 +167,22 @@ class SetPreferredAnimalCommand : DiscordCommand("set-preferred-animal", "Define
 ````
 
 ### Spring Scope handling
-Aluna comes with its own scope (`@InteractionScoped`) for all interactions. If you use the annotation `@Interaction`, this will automatically be used.
 
-This scope will ensure that a user always gets the same bean for a command if there are for examples buttons which can be clicked.
-The same is the case if a command has auto-complete for some options. In that case a bean of the command will be created on the first auto-complete request, and it will be reused if the user than uses the command itself.
+Aluna comes with its own scope (`@InteractionScoped`) for all interactions. If you use the annotation `@Interaction`,
+this will automatically be used.
 
-By default, Aluna will keep a bean for 14 minutes. This is to ensure that on destruction of the bean, the method `onDestroy()` is still able to use the same interaction hook (the stays active for 15 min).
-This timeout gets reset if the bean is reused because of component interaction (like buttons, select-menu or modals) as well as if the bean cot created from a auto-complete request.
+This scope will ensure that a user always gets the same bean for a command if there are for examples buttons which can
+be clicked.
+The same is the case if a command has auto-complete for some options. In that case a bean of the command will be created
+on the first auto-complete request, and it will be reused if the user than uses the command itself.
+
+By default, Aluna will keep a bean for 14 minutes. This is to ensure that on destruction of the bean, the
+method `onDestroy()` is still able to use the same interaction hook (the stays active for 15 min).
+This timeout gets reset if the bean is reused because of component interaction (like buttons, select-menu or modals) as
+well as if the bean cot created from a auto-complete request.
 
 If you want to change the default behavior, you can set these properties in the constructor:
+
 * beanTimoutDelay
 * beanUseAutoCompleteBean
 * beanRemoveObserverOnDestroy
@@ -177,9 +196,54 @@ If you want to change the default behavior, you can set these properties in the 
 
 ### Create a new context menu
 
+All context-menus are handled with either the abstract class `DiscordUserContextMenu` or `DiscordMessageContextMenu`. To create a new context-menu, you have to extend
+one of these classes and set a unique name. The main method for a command is the execute method.
+This method is called as soon as the user uses the context-menu.
+
+Important: Discord gives every application 3 seconds to acknowledge the request. If this does not happen, the user will
+see an error message.
+
+````kotlin
+@Interaction
+class GetMessageAsWebhookMessageMenu(
+    private val objectMapper: ObjectMapper
+) : DiscordMessageContextMenu("Extract as Webhook") {
+
+    override fun execute(event: MessageContextInteractionEvent) {
+
+    }
+}
+````
+
 ### Registration / Update / Deletion of context menus
 
+This process is completely handled by the `InteractionInitializer`, which jumps into action as soon as the first shard
+is connected to Discord.
+All context-menus which are extending `DiscordUserContextMenu` or `DiscordMessageContextMenu` are loaded during this
+time.
+This handler will create a temporary instance of all context-menus and checks them against the currently on Discord
+registered context-menus.
+Any difference will be updated as needed. This includes deletion of no longer in the code present context-menus.
+
 ### Spring Scope handling
+
+Aluna comes with its own scope (`@InteractionScoped`) for all interactions. If you use the annotation `@Interaction`,
+this will automatically be used.
+
+This scope will ensure that a user always gets the same bean for a context-menu if there are for examples buttons which
+can be clicked.
+
+By default, Aluna will keep a bean for 14 minutes. This is to ensure that on destruction of the bean, the
+method `onDestroy()` is still able to use the same interaction hook (the stays active for 15 min).
+This timeout gets reset if the bean is reused because of component interaction (like buttons, select-menu or modals) as
+well as if the bean cot created from a auto-complete request.
+
+If you want to change the default behavior, you can set these properties in the constructor:
+
+* beanTimoutDelay
+* beanUseAutoCompleteBean
+* beanRemoveObserverOnDestroy
+* beanCallOnDestroy
 
 ### Components handling
 
