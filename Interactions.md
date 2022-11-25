@@ -30,11 +30,22 @@ Any difference will be updated as needed. This includes deletion of no longer in
 
 ### Options
 
-![](images/command_options.png)
+
 
 Discord commands can have options. These options have to be defined in the method `initCommandOptions()`.
 In this method you can define them like this: `this.addOption(myOption)`.
 For the option themselves we advise you to use the typed options of Aluna, found in the file `Options.kt`.
+
+Here is an example for a simple string option:
+![](images/command_options.png)
+````kotlin
+private val animalOption = StringOption("animal", "Preferred animal", isRequired = true)
+
+override fun initCommandOptions() {
+    this.addOption(animalOption)
+}
+````
+
 All currently available options are listed in the table below:
 
 | Option type | Aluna typed option  |
