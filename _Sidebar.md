@@ -1,4 +1,16 @@
 * [Home](Home)
 * [Interactions](Interactions)
-    * Command
-    * Context-Menu
+    * [Commands](Interactions#Commands)
+    * [Context-Menus](Interactions#Context-Menus)
+    * [Buttons](Interactions#Buttons)
+    * [Select-Menus](Interactions#Select-Menus)
+    * [Modals](Interactions#Modals)
+    * [Generic Auto-Complete Handler](Interactions#Generic Auto-Complete Handler)
+    * [Additional interaction handlers](Interactions#Additional interaction handlers)
+* [Properties](Properties)
+* [Events](Events)
+* [Translation](Translation)
+* [Custom ShardManagerBuilder](ShardManagerBuilder)
+* [AlunaPaginator](AlunaPaginator)
+* [SystemCommand](SystemCommand)
+* [BotLists](BotLists)
