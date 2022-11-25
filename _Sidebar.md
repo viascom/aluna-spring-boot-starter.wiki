@@ -1,4 +1,4 @@
-* [Home](Home.md)
-* [Interactions](Interactions.md)
+* [Home](Home)
+* [Interactions](Interactions)
     * Command
     * Context-Menu
