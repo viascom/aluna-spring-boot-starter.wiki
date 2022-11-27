@@ -190,13 +190,33 @@ If you want to change the default behavior, you can set these properties in the 
 
 ### Components handling
 
+There are two ways to handle components with Aluna: Integrated Way or Manually over the EventHandler.
+
+#### Integrated Way
+
+To use the integrated way, the message has to be sent with the `queueAndRegisterInteraction()` method or manually (
+example for buttons) with `discordBot.registerMessageForButtonEvents(it, this)`.
+Aluna will than call the corresponding method `onButtonInteraction()` and `onButtonInteractionTimeout()` after the
+defined timeout. *By default the timeout is set to 14 minutes.
+Methods to override:
+
+| Type          | Methods                     |
+|---------------|-----------------------------|
+| Button        | onButtonInteraction()       |
+| String Select | onStringSelectInteraction() |
+| Entity Select | onEntitySelectInteraction() |
+| Modal         | onModalInteraction()        |
+
+#### Manually over the EventHandler
+
 ### Translation
 
 ## Context-Menus
 
 ### Create a new context menu
 
-All context-menus are handled with either the abstract class `DiscordUserContextMenu` or `DiscordMessageContextMenu`. To create a new context-menu, you have to extend
+All context-menus are handled with either the abstract class `DiscordUserContextMenu` or `DiscordMessageContextMenu`. To
+create a new context-menu, you have to extend
 one of these classes and set a unique name. The main method for a command is the execute method.
 This method is called as soon as the user uses the context-menu.
 
