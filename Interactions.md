@@ -208,8 +208,10 @@ Methods to override:
 | Modal         | onModalInteraction()        |
 
 #### Manually over the EventHandler
+*todo*
 
 ### Translation
+*todo*
 
 ## Context-Menus
 
@@ -266,21 +268,31 @@ If you want to change the default behavior, you can set these properties in the 
 * beanCallOnDestroy
 
 ### Components handling
+*todo*
 
 ### Translation
+*todo*
 
 ## Buttons
+*todo*
 
 ### Utils
+*todo*
 
 ## Select-Menus
+*todo*
 
 ### Utils
+*todo*
 
 ## Modals
+*todo*
 
 ### Utils
+*todo*
 
 ## Generic Auto-Complete Handler
+*todo*
 
 ## Additional interaction handlers
+*todo*
