@@ -13,4 +13,4 @@
 * [Custom ShardManagerBuilder](ShardManagerBuilder)
 * [AlunaPaginator](AlunaPaginator)
 * [SystemCommand](SystemCommand)
-* [BotLists](BotStats)
+* [BotStats](BotStats)
