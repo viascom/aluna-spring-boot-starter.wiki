@@ -100,7 +100,7 @@ class BunnyCommand(
     private val objectMapper: ObjectMapper
 ) : DiscordSubCommand("bunny", "Show image of a bunny") {
 
-    override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
+    override fun execute(event: SlashCommandInteractionEvent) {
 
     }
 }
@@ -116,7 +116,7 @@ class FoxCommand(
     private val objectMapper: ObjectMapper
 ) : DiscordSubCommand("fox", "Show image of a fox") {
 
-    override fun execute(event: SlashCommandInteractionEvent, hook: InteractionHook?, command: DiscordCommand) {
+    override fun execute(event: SlashCommandInteractionEvent) {
 
     }
 }
@@ -125,9 +125,10 @@ class FoxCommand(
 As you can see sub-commands are always loaded over autowired dependencies and the `@SubCommandElement`. Also
 sub-commands and sub-command-groups have their own abstract classes they extend.
 
-One important note here is that the execute method of all classes in the hierarchy are called.<br/>
+One important note here is that the execute method of the parent classes is also called.<br/>
 For the command `/animal forst fox`, the following execute methods are called in this order:<br/>
-**AnimalsCommand.execute() -> ForestSubCommandGroup.execute() -> FoxCommand.execute()**
+**AnimalsCommand.execute() -> FoxCommand.execute()**<br/>
+The `ForestSubCommandGroup` has no execute method as it is a group and can not be used without a sub command.
 
 ### Auto-Complete for Options
 
@@ -186,6 +187,7 @@ If you want to change the default behavior, you can set these properties in the 
 * beanTimoutDelay
 * beanUseAutoCompleteBean
 * beanRemoveObserverOnDestroy
+* beanResetObserverTimeoutOnBeanExtend
 * beanCallOnDestroy
 
 ### Components handling
